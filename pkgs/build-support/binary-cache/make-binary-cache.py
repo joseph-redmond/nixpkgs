@@ -5,6 +5,7 @@ from multiprocessing import Pool
 import os
 from pathlib import Path
 import subprocess
+from security import safe_command
 
 
 def dropPrefix(path, nixPrefix):
@@ -18,8 +19,7 @@ def processItem(
 
     narFile = outDir / "nar" / f"{narInfoHash}{compressionExtension}"
     with open(narFile, "wb") as f:
-        subprocess.run(
-            f"nix-store --dump {item['path']} {compressionCommand}",
+        safe_command.run(subprocess.run, f"nix-store --dump {item['path']} {compressionCommand}",
             stdout=f,
             shell=True,
             check=True,

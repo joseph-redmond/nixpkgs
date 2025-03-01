@@ -10,6 +10,7 @@ from itertools import chain
 from pathlib import Path
 from typing import Deque, Dict, List, Set, Tuple, TypeAlias, TypedDict
 import logging
+from security import safe_command
 
 Glob: TypeAlias = str
 PathString: TypeAlias = str
@@ -112,8 +113,7 @@ def entrypoint():
             " Exiting the hook",
         )
 
-    proc = subprocess.run(
-        [
+    proc = safe_command.run(subprocess.run, [
             args.nix_exe,
             "show-derivation",
             drv_path,

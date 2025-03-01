@@ -6,6 +6,7 @@ from pathlib import Path
 from requests import get
 from subprocess import run
 from argparse import ArgumentParser
+from security import safe_command
 
 # Token priorities for version checking
 # From https://github.com/JetBrains/intellij-community/blob/94f40c5d77f60af16550f6f78d481aaff8deaca4/platform/util-rt/src/com/intellij/util/text/VersionComparatorUtil.java#L50
@@ -192,7 +193,7 @@ def get_hash(url):
         args.append("--unpack")
     else:
         args.append("--executable")
-    path_process = run(args, capture_output=True)
+    path_process = safe_command.run(run, args, capture_output=True)
     path = path_process.stdout.decode().split("\n")[1]
     result = run(["nix", "--extra-experimental-features", "nix-command", "hash", "path", path], capture_output=True)
     result_contents = result.stdout.decode()[:-1]

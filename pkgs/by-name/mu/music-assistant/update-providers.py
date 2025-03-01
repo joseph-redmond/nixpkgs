@@ -19,6 +19,7 @@ from jinja2 import Environment
 from mashumaro.exceptions import MissingField
 from music_assistant_models.provider import ProviderManifest  # type: ignore
 from packaging.requirements import Requirement
+from security import safe_command
 
 TEMPLATE = """# Do not edit manually, run ./update-providers.py
 
@@ -58,7 +59,7 @@ PACKAGE_MAP = {
 
 def run_sync(cmd: List[str]) -> None:
     print(f"$ {' '.join(cmd)}")
-    process = run(cmd)
+    process = safe_command.run(run, cmd)
 
     if process.returncode != 0:
         sys.exit(1)

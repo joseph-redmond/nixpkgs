@@ -10,6 +10,7 @@ from typing import Literal
 
 import github
 from pydantic import BaseModel
+from security import safe_command
 
 
 class SourceInfo(BaseModel):
@@ -141,8 +142,7 @@ def main() -> None:
     if source_info and source_info.rev == latest_release_ref_name:
         return
 
-    prefetch_result = subprocess.run(  # noqa: S603
-        (
+    prefetch_result = safe_command.run(subprocess.run, (
             "nix",
             "--extra-experimental-features",
             "nix-command",

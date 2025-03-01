@@ -13,6 +13,7 @@ from typing import Dict, Final, List, Optional, Union
 import aiohttp
 from aiohttp import ClientSession
 from packaging.version import Version
+from security import safe_command
 
 ROOT: Final = check_output([
     "git",
@@ -23,7 +24,7 @@ ROOT: Final = check_output([
 
 def run_sync(cmd: List[str]) -> None:
     print(f"$ {' '.join(cmd)}")
-    process = run(cmd)
+    process = safe_command.run(run, cmd)
 
     if process.returncode != 0:
         sys.exit(1)

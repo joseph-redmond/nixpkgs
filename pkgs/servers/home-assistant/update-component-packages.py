@@ -32,6 +32,7 @@ from packaging import version as Version
 from packaging.version import InvalidVersion
 from rich.console import Console
 from rich.table import Table
+from security import safe_command
 
 COMPONENT_PREFIX = "homeassistant.components"
 PKG_SET = "home-assistant.python.pkgs"
@@ -77,7 +78,7 @@ OUR_VERSION_IS_NEWER_THAN = {
 
 def run_sync(cmd: List[str]) -> None:
     print(f"$ {' '.join(cmd)}")
-    process = subprocess.run(cmd)
+    process = safe_command.run(subprocess.run, cmd)
 
     if process.returncode != 0:
         sys.exit(1)
@@ -150,8 +151,7 @@ def has_extra(package: str, extra: str):
         f"{package}.optional-dependencies.{extra}",
     ]
     try:
-        subprocess.run(
-            cmd,
+        safe_command.run(subprocess.run, cmd,
             check=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,

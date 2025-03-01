@@ -28,6 +28,7 @@ from github import Github
 from github.GitRelease import GitRelease
 
 from packaging.version import parse as parse_version, Version
+from security import safe_command
 
 VersionComponent = Union[int, str]
 Version = List[VersionComponent]
@@ -63,8 +64,7 @@ MIN_KERNEL_VERSION: Version = read_min_kernel_branch()
 
 def run(*args: Union[str, Path]) -> subprocess.CompletedProcess[bytes]:
     try:
-        return subprocess.run(
-            args,
+        return safe_command.run(subprocess.run, args,
             check=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -95,8 +95,7 @@ def verify_openpgp_signature(
         run("gpg", "--homedir", gnupg_home, "--import", trusted_key)
         keyring = gnupg_home / "pubring.kbx"
         try:
-            subprocess.run(
-                ("gpgv", "--keyring", keyring, sig_path, data_path),
+            safe_command.run(subprocess.run, ("gpgv", "--keyring", keyring, sig_path, data_path),
                 check=True,
                 stderr=subprocess.PIPE,
                 encoding="utf-8",

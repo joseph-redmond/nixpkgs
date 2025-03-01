@@ -7,11 +7,11 @@ from urllib.request import Request, urlopen
 import json
 import os
 import subprocess
+from security import safe_command
 
 
 def run_external(args: list[str]):
-    proc = subprocess.run(
-        args,
+    proc = safe_command.run(subprocess.run, args,
         check=True,
         stdout=subprocess.PIPE,
     )

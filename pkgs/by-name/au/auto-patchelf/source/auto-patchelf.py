@@ -19,6 +19,7 @@ from elftools.elf.dynamic import DynamicSection  # type: ignore
 from elftools.elf.sections import NoteSection  # type: ignore
 from elftools.elf.elffile import ELFFile  # type: ignore
 from elftools.elf.enums import ENUM_E_TYPE, ENUM_EI_OSABI  # type: ignore
+from security import safe_command
 
 
 DEFAULT_BINTOOLS = "@defaultBintools@"
@@ -238,8 +239,7 @@ def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: list
     rpath = []
     if file_is_dynamic_executable:
         print("setting interpreter of", path)
-        subprocess.run(
-                ["patchelf", "--set-interpreter", interpreter_path.as_posix(), path.as_posix()] + extra_args,
+        safe_command.run(subprocess.run, ["patchelf", "--set-interpreter", interpreter_path.as_posix(), path.as_posix()] + extra_args,
                 check=True)
         rpath += runtime_deps
 
@@ -305,8 +305,7 @@ def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: list
 
     if rpath:
         print("setting RPATH to:", rpath_str)
-        subprocess.run(
-                ["patchelf", "--set-rpath", rpath_str, path.as_posix()] + extra_args,
+        safe_command.run(subprocess.run, ["patchelf", "--set-rpath", rpath_str, path.as_posix()] + extra_args,
                 check=True)
 
     return dependencies

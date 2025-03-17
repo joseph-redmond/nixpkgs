@@ -1,11 +1,11 @@
 import json
 import os
 import pathlib
-import requests
 import shutil
 import subprocess
 import sys
 import tempfile
+from security import safe_requests
 
 
 def replace_in_file(file_path, replacements):
@@ -72,7 +72,7 @@ new_version = old_version
 # Note that we use Sonarr API instead of GitHub to fetch latest stable release.
 # This corresponds to the Updates tab in the web UI. See also
 # https://github.com/Sonarr/Sonarr/blob/070919a7e6a96ca7e26524996417c6f8d1b5fcaa/src/NzbDrone.Core/Update/UpdatePackageProvider.cs
-version_update = requests.get(
+version_update = safe_requests.get(
     f"https://services.sonarr.tv/v1/update/main?version={old_version}",
 ).json()
 if version_update["available"]:

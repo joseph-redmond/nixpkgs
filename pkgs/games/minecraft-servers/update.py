@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 import requests
 from dataclasses_json import DataClassJsonMixin, LetterCase, config
 from marshmallow import fields
+from security import safe_requests
 
 
 @dataclass
@@ -42,7 +43,7 @@ class Version(DataClassJsonMixin):
 
     def get_manifest(self) -> Any:
         """Return the version's manifest."""
-        response = requests.get(self.url)
+        response = safe_requests.get(self.url)
         response.raise_for_status()
         return response.json()
 

@@ -6,10 +6,9 @@
 # any changes.
 
 import subprocess
-
-import requests
 from bs4 import BeautifulSoup
 from packaging import version
+from security import safe_requests
 
 mirror = "mirror://xorg/"
 allversions = {}
@@ -31,7 +30,7 @@ for component in [
     "individual/xserver",
 ]:
     url = "https://xorg.freedesktop.org/releases/{}/".format(component)
-    r = requests.get(url)
+    r = safe_requests.get(url)
     soup = BeautifulSoup(r.text, "html.parser")
     for a in soup.table.find_all("a"):
         href = a["href"]

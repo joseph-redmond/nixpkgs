@@ -7,6 +7,7 @@ import base64
 import json
 
 import requests
+from security import safe_requests
 
 
 class Version:
@@ -36,7 +37,7 @@ class VersionManager:
         Fetch all versions after given minor release
         """
 
-        response = requests.get(self.base_url)
+        response = safe_requests.get(self.base_url)
 
         try:
             response.raise_for_status()
@@ -66,7 +67,7 @@ class VersionManager:
 
         for version in self.versions:
             url = f"{self.base_url}/versions/{version.name}"
-            response = requests.get(url)
+            response = safe_requests.get(url)
 
             # check that we've got a good response
             try:
@@ -117,7 +118,7 @@ class VersionManager:
 
         try:
             # Download the file from the URL
-            response = requests.get(url)
+            response = safe_requests.get(url)
             response.raise_for_status()
 
         except requests.exceptions.RequestException as e:

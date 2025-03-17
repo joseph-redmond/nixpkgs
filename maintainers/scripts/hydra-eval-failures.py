@@ -8,8 +8,8 @@ import json
 import sys
 
 import click
-import requests
 from pyquery import PyQuery as pq
+from security import safe_requests
 
 def map_dict (f, d):
     for k,v in d.items():
@@ -22,7 +22,7 @@ maintainers = json.loads(maintainers_json)
 MAINTAINERS = map_dict(lambda v: v.get('github', None), maintainers)
 
 def get_response_text(url):
-    return pq(requests.get(url).text)  # IO
+    return pq(safe_requests.get(url).text)  # IO
 
 EVAL_FILE = {
     'nixos': 'nixos/release.nix',

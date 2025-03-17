@@ -11,8 +11,7 @@ import pathlib
 import tempfile
 from packaging.version import Version
 from typing import Iterable
-
-import requests
+from security import safe_requests
 
 NIXPKGS_PATH = pathlib.Path(__file__).parent / "../../../../"
 GITLAB_DIR = pathlib.Path(__file__).parent
@@ -35,7 +34,7 @@ class GitLabRepo:
     @property
     def tags(self) -> Iterable[str]:
         """Returns a sorted list of repository tags"""
-        r = requests.get(self.url + "/refs?sort=updated_desc&ref=master").json()
+        r = safe_requests.get(self.url + "/refs?sort=updated_desc&ref=master").json()
         tags = r.get("Tags", [])
 
         # filter out versions not matching version_regex
@@ -92,7 +91,7 @@ class GitLabRepo:
         :param rev: the rev to fetch at
         :return:
         """
-        return requests.get(self.url + f"/raw/{rev}/{filepath}").text
+        return safe_requests.get(self.url + f"/raw/{rev}/{filepath}").text
 
     def get_data(self, rev):
         version = self.rev2version(rev)

@@ -6,6 +6,7 @@ import os
 import textwrap
 import time
 import xml.sax
+import defusedxml.sax
 
 class Text:
     def __init__(self, s):
@@ -763,13 +764,13 @@ errors = open("mkdict.err", "w")
 
 Templates = {}
 f = os.popen("bunzip2 -c %s" % fn, "r")
-xml.sax.parse(f, TemplateHandler())
+defusedxml.sax.parse(f, TemplateHandler())
 f.close()
 
 f = os.popen("bunzip2 -c %s" % fn, "r")
 out = os.popen("dictfmt -p wiktionary-en --utf8 --columns 0 -u http://en.wiktionary.org", "w")
 
 out.write("%%h English Wiktionary\n%s" % info)
-xml.sax.parse(f, WordHandler())
+defusedxml.sax.parse(f, WordHandler())
 f.close()
 out.close()

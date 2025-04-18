@@ -9,8 +9,8 @@ All found license identifiers will be printed to stdout.
 from glob import glob
 from pathlib import Path
 import sys
-import xml.etree.ElementTree as ET
 import zipfile
+import defusedxml.ElementTree
 
 all_licenses = set()
 
@@ -23,7 +23,7 @@ for nupkg_name in glob("*.nupkg", root_dir=nupkg_dir):
     with zipfile.ZipFile(nupkg_dir / nupkg_name) as nupkg:
         for nuspec_name in [name for name in nupkg.namelist() if name.endswith(".nuspec")]:
             with nupkg.open(nuspec_name) as nuspec_stream:
-                nuspec = ET.parse(nuspec_stream)
+                nuspec = defusedxml.ElementTree.parse(nuspec_stream)
                 licenses = nuspec.findall(".//{*}license[@type='expression']")
                 all_licenses.update([license.text for license in licenses])
 

@@ -50,7 +50,7 @@ package_attrs = json.loads(subprocess.run(
 ).stdout)
 
 old_version = package_attrs["version"]
-new_version = requests.get(f"{storage_url}/release/stable").text.rstrip()
+new_version = requests.get(f"{storage_url}/release/stable", timeout=60).text.rstrip()
 
 if new_version == old_version:
     sys.exit()

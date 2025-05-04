@@ -31,7 +31,7 @@ for component in [
     "individual/xserver",
 ]:
     url = "https://xorg.freedesktop.org/releases/{}/".format(component)
-    r = requests.get(url)
+    r = requests.get(url, timeout=60)
     soup = BeautifulSoup(r.text, "html.parser")
     for a in soup.table.find_all("a"):
         href = a["href"]

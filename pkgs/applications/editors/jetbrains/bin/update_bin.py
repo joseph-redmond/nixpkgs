@@ -26,7 +26,7 @@ def one_or_more(x):
 
 def download_channels():
     logging.info("Checking for updates from %s", updates_url)
-    updates_response = requests.get(updates_url)
+    updates_response = requests.get(updates_url, timeout=60)
     updates_response.raise_for_status()
     root = xmltodict.parse(updates_response.text)
     products = root["products"]["product"]
@@ -51,7 +51,7 @@ def latest_build(channel):
 
 def download_sha256(url):
     url = f"{url}.sha256"
-    download_response = requests.get(url)
+    download_response = requests.get(url, timeout=60)
     download_response.raise_for_status()
     return download_response.content.decode('UTF-8').split(' ')[0]
 

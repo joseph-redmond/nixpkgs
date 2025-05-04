@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 VERSION_PATTERN = re.compile(r'^steam_(?P<ver>(\d+\.)+)tar.gz$')
 
 found_versions = []
-response = requests.get("https://repo.steampowered.com/steam/archive/stable/")
+response = requests.get("https://repo.steampowered.com/steam/archive/stable/", timeout=60)
 soup = BeautifulSoup (response.text, "html.parser")
 for a in soup.find_all("a"):
     href = a["href"]

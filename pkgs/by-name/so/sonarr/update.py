@@ -74,7 +74,7 @@ new_version = old_version
 # https://github.com/Sonarr/Sonarr/blob/070919a7e6a96ca7e26524996417c6f8d1b5fcaa/src/NzbDrone.Core/Update/UpdatePackageProvider.cs
 version_update = requests.get(
     f"https://services.sonarr.tv/v1/update/main?version={old_version}",
-).json()
+timeout=60).json()
 if version_update["available"]:
     new_version = version_update["updatePackage"]["version"]
 

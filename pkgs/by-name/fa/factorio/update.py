@@ -102,11 +102,11 @@ def find_versions_json() -> str:
 
 
 def fetch_versions() -> FactorioVersionsJSON:
-    return json.loads(requests.get(FACTORIO_RELEASES).text)
+    return json.loads(requests.get(FACTORIO_RELEASES, timeout=60).text)
 
 
 def fetch_hashes() -> FactorioHashes:
-    resp = requests.get(FACTORIO_HASHES)
+    resp = requests.get(FACTORIO_HASHES, timeout=60)
     resp.raise_for_status()
     out = {}
     for ln in resp.text.split("\n"):

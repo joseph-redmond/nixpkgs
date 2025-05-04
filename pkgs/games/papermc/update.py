@@ -36,7 +36,7 @@ class VersionManager:
         Fetch all versions after given minor release
         """
 
-        response = requests.get(self.base_url)
+        response = requests.get(self.base_url, timeout=60)
 
         try:
             response.raise_for_status()
@@ -66,7 +66,7 @@ class VersionManager:
 
         for version in self.versions:
             url = f"{self.base_url}/versions/{version.name}"
-            response = requests.get(url)
+            response = requests.get(url, timeout=60)
 
             # check that we've got a good response
             try:
@@ -117,7 +117,7 @@ class VersionManager:
 
         try:
             # Download the file from the URL
-            response = requests.get(url)
+            response = requests.get(url, timeout=60)
             response.raise_for_status()
 
         except requests.exceptions.RequestException as e:

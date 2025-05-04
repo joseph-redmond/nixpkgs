@@ -144,14 +144,14 @@ def flatten(main_list: list[list]) -> list:
 def get_compatible_ides(pid: str) -> list[str]:
     int_id = pid.split("-", 1)[0]
     url = f"https://plugins.jetbrains.com/api/plugins/{int_id}/compatible-products"
-    result = get(url).json()
+    result = get(url, timeout=60).json()
     return sorted([PLUGIN_TO_FRIENDLY[i] for i in result if i in PLUGIN_TO_FRIENDLY])
 
 
 def id_to_name(pid: str, channel="") -> str:
     channel_ext = "-" + channel if channel else ""
 
-    resp = get("https://plugins.jetbrains.com/api/plugins/" + pid).json()
+    resp = get("https://plugins.jetbrains.com/api/plugins/" + pid, timeout=60).json()
     return resp["link"].split("-", 1)[1] + channel_ext
 
 
@@ -301,7 +301,7 @@ def get_plugin_ids(add: list[str], remove: list[str]) -> list[str]:
 
 def get_plugin_info(pid: str, channel: str) -> dict:
     url = f"https://plugins.jetbrains.com/api/plugins/{pid}/updates?channel={channel}"
-    resp = get(url)
+    resp = get(url, timeout=60)
     decoded = resp.json()
 
     if resp.status_code != 200:

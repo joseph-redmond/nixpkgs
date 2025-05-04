@@ -32,7 +32,7 @@ def find_version_json() -> str:
 
 
 def fetch_tarball() -> bytes:
-    r = requests.get(NDI_SDK_URL)
+    r = requests.get(NDI_SDK_URL, timeout=60)
     r.raise_for_status()
     return r.content
 

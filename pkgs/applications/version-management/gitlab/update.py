@@ -35,7 +35,7 @@ class GitLabRepo:
     @property
     def tags(self) -> Iterable[str]:
         """Returns a sorted list of repository tags"""
-        r = requests.get(self.url + "/refs?sort=updated_desc&ref=master").json()
+        r = requests.get(self.url + "/refs?sort=updated_desc&ref=master", timeout=60).json()
         tags = r.get("Tags", [])
 
         # filter out versions not matching version_regex
@@ -92,7 +92,7 @@ class GitLabRepo:
         :param rev: the rev to fetch at
         :return:
         """
-        return requests.get(self.url + f"/raw/{rev}/{filepath}").text
+        return requests.get(self.url + f"/raw/{rev}/{filepath}", timeout=60).text
 
     def get_data(self, rev):
         version = self.rev2version(rev)

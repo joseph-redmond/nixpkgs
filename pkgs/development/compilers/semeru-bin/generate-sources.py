@@ -18,7 +18,7 @@ arch_to_nixos = {
 }
 
 def get_sha256(url):
-    resp = requests.get(url)
+    resp = requests.get(url, timeout=60)
     if resp.status_code != 200:
         print("error: could not fetch checksum from url {}: code {}".format(url, resp.status_code), file=sys.stderr)
         sys.exit(1)
@@ -73,7 +73,7 @@ def generate_sources(releases, feature_version, out):
 
 out = {}
 for feature_version in feature_versions:
-    resp = requests.get(f"https://api.github.com/repos/ibmruntimes/semeru{feature_version}-binaries/releases")
+    resp = requests.get(f"https://api.github.com/repos/ibmruntimes/semeru{feature_version}-binaries/releases", timeout=60)
 
     if resp.status_code != 200:
         print("error: could not fetch data for release {} (code {}) {}".format(feature_version, resp.status_code, resp.content), file=sys.stderr)

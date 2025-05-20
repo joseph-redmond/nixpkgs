@@ -9,6 +9,7 @@ and our pandoc filters recognize as cross-references.
 
 import lxml.etree as ET
 import sys
+import lxml.etree
 
 XLINK_NS = "http://www.w3.org/1999/xlink"
 
@@ -20,7 +21,7 @@ ns = {
 if __name__ == '__main__':
     assert len(sys.argv) >= 3, "usage: replace-xrefs-by-empty-links.py <input> <output>"
 
-    tree = ET.parse(sys.argv[1])
+    tree = ET.parse(sys.argv[1], parser=lxml.etree.XMLParser(resolve_entities=False))
     for xref in tree.findall(".//db:xref", ns):
         text = ET.tostring(xref, encoding=str)
         parent = xref.getparent()

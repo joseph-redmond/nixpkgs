@@ -9,6 +9,7 @@ let’s escape them so that they can be handled manually.
 import lxml.etree as ET
 import re
 import sys
+import lxml.etree
 
 def replace_element_by_text(el: ET.Element, text: str) -> None:
     """
@@ -71,7 +72,7 @@ def remove_xmlns(match: re.Match) -> str:
 if __name__ == '__main__':
     assert len(sys.argv) >= 3, "usage: escape-code-markup.py <input> <output>"
 
-    tree = ET.parse(sys.argv[1])
+    tree = ET.parse(sys.argv[1], parser=lxml.etree.XMLParser(resolve_entities=False))
     name_predicate = " or ".join([f"local-name()='{el}'" for el in code_elements])
 
     for markup in tree.xpath(f"//*[({name_predicate}) and namespace-uri()='{DOCBOOK_NS}']/*"):

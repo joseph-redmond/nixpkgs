@@ -10,6 +10,7 @@ todo - Ideally we would move as much as possible into derivation dependencies.
 """
 import collections, itertools, json, re, subprocess, sys, os
 import urllib.request, urllib.error
+from security import safe_command
 
 def main():
 
@@ -81,14 +82,14 @@ def probe_url(url: str) -> bool:
 def download(url, name, hash, hashtype):
     cmd = ['nix-prefetch-url', url, hash, '--print-path',
            '--type', hashtype, '--name', name]
-    proc = subprocess.run(cmd, stdout=subprocess.PIPE, check=True,
+    proc = safe_command.run(subprocess.run, cmd, stdout=subprocess.PIPE, check=True,
                           universal_newlines=True)
     return proc.stdout.split('\n')[1].strip()
 
 
 def get_sha256(path):
     cmd = ['sha256sum', path]
-    proc = subprocess.run(cmd, stdout=subprocess.PIPE, check=True,
+    proc = safe_command.run(subprocess.run, cmd, stdout=subprocess.PIPE, check=True,
                           universal_newlines=True)
     return proc.stdout.split(' ')[0].strip()
 

@@ -12,6 +12,7 @@ import subprocess
 import sys
 import re
 from optparse import OptionParser
+from security import safe_command
 
 # This script runs pkg-config, optionally filtering out some results, and
 # returns the result.
@@ -146,7 +147,7 @@ def main():
   if options.atleast_version:
     # When asking for the return value, just run pkg-config and print the return
     # value, no need to do other work.
-    if not subprocess.call([options.pkg_config,
+    if not safe_command.run(subprocess.call, [options.pkg_config,
                             "--atleast-version=" + options.atleast_version] +
                             args):
       print("true")

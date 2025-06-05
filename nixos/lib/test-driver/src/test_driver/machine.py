@@ -21,6 +21,7 @@ from typing import Any
 from test_driver.logger import AbstractLogger
 
 from .qmp import QMPSession
+from security import safe_command
 
 CHAR_TO_KEY = {
     "A": "shift-a",
@@ -122,8 +123,7 @@ def _preprocess_screenshot(screenshot_path: str, negate: bool = False) -> str:
     ]
     out_file += ".png"
 
-    ret = subprocess.run(
-        ["magick", "convert"] + magick_args + [screenshot_path, out_file],
+    ret = safe_command.run(subprocess.run, ["magick", "convert"] + magick_args + [screenshot_path, out_file],
         capture_output=True,
     )
 
@@ -248,8 +248,7 @@ class StartCommand:
         shell_socket_path: Path,
         allow_reboot: bool,
     ) -> subprocess.Popen:
-        return subprocess.Popen(
-            self.cmd(
+        return safe_command.run(subprocess.Popen, self.cmd(
                 monitor_socket_path, qmp_socket_path, shell_socket_path, allow_reboot
             ),
             stdin=subprocess.PIPE,
@@ -912,7 +911,7 @@ class Machine:
             {"image": os.path.basename(filename)},
         ):
             self.send_monitor_command(f"screendump {tmp}")
-            ret = subprocess.run(f"pnmtopng '{tmp}' > '{filename}'", shell=True)
+            ret = safe_command.run(subprocess.run, f"pnmtopng '{tmp}' > '{filename}'", shell=True)
             os.unlink(tmp)
             if ret.returncode != 0:
                 raise Exception("Cannot convert screenshot")

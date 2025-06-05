@@ -9,6 +9,7 @@ from getpass import getpass
 from typing import Final, Self, TypedDict, Unpack
 
 from . import tmpdir
+from security import safe_command
 
 logger = logging.getLogger(__name__)
 
@@ -129,8 +130,7 @@ def run_wrapper(
     )
 
     try:
-        r = subprocess.run(
-            args,
+        r = safe_command.run(subprocess.run, args,
             check=check,
             env=env,
             input=process_input,

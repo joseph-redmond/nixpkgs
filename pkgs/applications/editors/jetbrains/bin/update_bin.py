@@ -10,6 +10,7 @@ from urllib.error import HTTPError
 import urllib.request
 import xmltodict
 from packaging import version
+from security import safe_command
 
 updates_url = "https://www.jetbrains.com/updates/updates.xml"
 current_path = pathlib.Path(__file__).parent
@@ -148,4 +149,4 @@ subprocess.run(['git', 'commit', f'-m{commitMessage}', '--', f'{versions_file_pa
 
 logging.info("#### Updating plugins ####")
 plugin_script = current_path.joinpath("../plugins/update_plugins.py").resolve()
-subprocess.call(plugin_script)
+safe_command.run(subprocess.call, plugin_script)

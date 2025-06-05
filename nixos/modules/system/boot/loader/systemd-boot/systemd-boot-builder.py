@@ -14,6 +14,7 @@ import warnings
 import json
 from typing import NamedTuple, Any
 from dataclasses import dataclass
+from security import safe_command
 
 # These values will be replaced with actual values during the package build
 EFI_SYS_MOUNT_POINT = "@efiSysMountPoint@"
@@ -55,7 +56,7 @@ libc = ctypes.CDLL("libc.so.6")
 FILE = None | int
 
 def run(cmd: list[str], stdout: FILE = None) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(cmd, check=True, text=True, stdout=stdout)
+    return safe_command.run(subprocess.run, cmd, check=True, text=True, stdout=stdout)
 
 class SystemIdentifier(NamedTuple):
     profile: str | None

@@ -1,13 +1,14 @@
 import os
 import subprocess
 import sys
+from security import safe_command
 
 __version__ = '@version@'
 
 CMAKE_BIN_DIR = '@CMAKE_BIN_DIR@'
 
 def _program(name, args):
-    return subprocess.call([os.path.join(CMAKE_BIN_DIR, name)] + args, close_fds=False)
+    return safe_command.run(subprocess.call, [os.path.join(CMAKE_BIN_DIR, name)] + args, close_fds=False)
 
 def cmake():
     raise SystemExit(_program('cmake', sys.argv[1:]))

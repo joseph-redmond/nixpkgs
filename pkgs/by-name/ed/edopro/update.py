@@ -9,6 +9,7 @@ from githubkit.versions.latest.models import (
     ContentSubmodule,
     Tag,
 )
+from security import safe_command
 
 DEPS_PATH: str = "./pkgs/by-name/ed/edopro/deps.nix"
 
@@ -50,7 +51,7 @@ def get_hash(owner: str, repo: str, rev: str, submodule: bool = False) -> str:
     if submodule:
         args.append("--fetch-submodules")
 
-    out: subprocess.CompletedProcess = subprocess.run(args, capture_output=True)
+    out: subprocess.CompletedProcess = safe_command.run(subprocess.run, args, capture_output=True)
     out_json = json.loads(out.stdout.decode())
 
     return out_json["hash"]

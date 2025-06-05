@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from security import safe_command
 
 
 def replace_in_file(file_path, replacements):
@@ -168,8 +169,7 @@ with tempfile.TemporaryDirectory() as work_dir:
         ],
         check=True,
     )
-    subprocess.run(
-        [
+    safe_command.run(subprocess.run, [
             fetch_deps,
             deps_file,
         ],

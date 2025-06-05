@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import string
+from security import safe_command
 
 
 def eprint(text: str):
@@ -58,14 +59,14 @@ for pname in depsDict:
         strippedRepo = repository[4:]
         eprint(f"Fetching {pname}@{version} ({strippedRepo})")
         command = ["nix-prefetch-git", strippedRepo, version]
-        rawRes = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+        rawRes = safe_command.run(subprocess.run, command, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
         sha256 = json.loads(rawRes)["sha256"]
         lockedDepsDict[pname] = {"version": version, "repository": repository, "sha256": sha256}
     else:
         eprint(f"Fetching {pname}@{version}")
         url = f"https://code.dlang.org/packages/{pname}/{version}.zip"
         command = ["nix-prefetch-url", "--type", "sha256", url]
-        sha256 = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.rstrip()
+        sha256 = safe_command.run(subprocess.run, command, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.rstrip()
         lockedDepsDict[pname] = {"version": version, "sha256": sha256}
 
 print(json.dumps({"dependencies": lockedDepsDict}, indent=2))

@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import subprocess
 import requests
+from security import safe_requests
 
 USAGE = """Usage: {0} [ | plugin-name | plugin-file-path]
 
@@ -116,7 +117,7 @@ def update_plugin_by_name(name):
     start_idx = p.find("mkDprintPlugin {") + len("mkDprintPlugin {")
     p = nix_to_json("{" + p[start_idx:].strip())
 
-    data = requests.get(p["updateUrl"]).json()
+    data = safe_requests.get(p["updateUrl"]).json()
     p["url"] = data["url"]
     p["version"] = data["version"]
     p["hash"] = nix_prefetch_url(data["url"], f"{name}-{data["version"]}.wasm")

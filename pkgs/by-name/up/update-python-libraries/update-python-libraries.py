@@ -25,6 +25,7 @@ import requests
 from packaging.specifiers import SpecifierSet
 from packaging.version import InvalidVersion
 from packaging.version import Version as _Version
+from security import safe_requests
 
 INDEX = "https://pypi.io/pypi"
 """url of PyPI"""
@@ -139,7 +140,7 @@ def _replace_value(attribute, value, text, oldvalue=None):
 
 
 def _fetch_page(url):
-    r = requests.get(url)
+    r = safe_requests.get(url)
     if r.status_code == requests.codes.ok:
         return r.json()
     else:
@@ -151,7 +152,7 @@ def _fetch_github(url):
     token = os.environ.get("GITHUB_API_TOKEN")
     if token:
         headers["Authorization"] = f"token {token}"
-    r = requests.get(url, headers=headers)
+    r = safe_requests.get(url, headers=headers)
 
     if r.status_code == requests.codes.ok:
         return r.json()

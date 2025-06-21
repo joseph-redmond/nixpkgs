@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 import re, requests, json
 import os, sys
 from pathlib import Path
+from security import safe_requests
 
 URL = "https://downloads.asterisk.org/pub/telephony/asterisk/"
 
@@ -20,7 +21,7 @@ for changelog in changelogs:
 out = {}
 for mv in major_versions.keys():
     v = max(major_versions[mv])
-    sha = requests.get(f"{URL}/asterisk-{v}.sha256").text.split()[0]
+    sha = safe_requests.get(f"{URL}/asterisk-{v}.sha256").text.split()[0]
     out["asterisk_" + str(mv)] = {
         "version": str(v),
         "sha256": sha

@@ -3,8 +3,8 @@
 
 import json
 import re
-import requests
 import sys
+from security import safe_requests
 
 feature_versions = (8, 11, 17, 21)
 oses = ("mac", "linux")
@@ -18,7 +18,7 @@ arch_to_nixos = {
 }
 
 def get_sha256(url):
-    resp = requests.get(url)
+    resp = safe_requests.get(url)
     if resp.status_code != 200:
         print("error: could not fetch checksum from url {}: code {}".format(url, resp.status_code), file=sys.stderr)
         sys.exit(1)
@@ -73,7 +73,7 @@ def generate_sources(releases, feature_version, out):
 
 out = {}
 for feature_version in feature_versions:
-    resp = requests.get(f"https://api.github.com/repos/ibmruntimes/semeru{feature_version}-binaries/releases")
+    resp = safe_requests.get(f"https://api.github.com/repos/ibmruntimes/semeru{feature_version}-binaries/releases")
 
     if resp.status_code != 200:
         print("error: could not fetch data for release {} (code {}) {}".format(feature_version, resp.status_code, resp.content), file=sys.stderr)

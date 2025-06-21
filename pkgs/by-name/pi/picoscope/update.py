@@ -2,8 +2,8 @@
 #!nix-shell --pure -i python3 -p "python3.withPackages (ps: with ps; [ requests ])"
 import json
 import os
-import requests
 import sys
+from security import safe_requests
 
 def parse_packages(text):
     res = []
@@ -31,7 +31,7 @@ def generate_sources(packages):
 
 out = {}
 for nix_system, release in {"x86_64-linux": "amd64"}.items():
-    resp = requests.get("https://labs.picotech.com/rc/picoscope7/debian//dists/picoscope/main/binary-"+release+"/Packages")
+    resp = safe_requests.get("https://labs.picotech.com/rc/picoscope7/debian//dists/picoscope/main/binary-"+release+"/Packages")
     if resp.status_code != 200:
         print("error: could not fetch data for release {} (code {})".format(release, resp.code), file=sys.stderr)
         sys.exit(1)

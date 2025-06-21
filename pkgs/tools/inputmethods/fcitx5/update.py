@@ -1,8 +1,8 @@
 #!/usr/bin/env nix-shell
 #!nix-shell -i python3 -p nix-update python3Packages.requests
 
-import requests
 import subprocess
+from security import safe_requests
 
 REPOS = [
         "libime",
@@ -28,7 +28,7 @@ REPOS = [
 OWNER = "fcitx"
 
 def get_latest_tag(repo, owner=OWNER):
-    r = requests.get('https://api.github.com/repos/{}/{}/tags'.format(owner,repo))
+    r = safe_requests.get('https://api.github.com/repos/{}/{}/tags'.format(owner,repo))
     return r.json()[0].get("name")
 
 def main():

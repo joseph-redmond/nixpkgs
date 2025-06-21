@@ -5,6 +5,7 @@ import re
 import json
 import requests
 from bs4 import BeautifulSoup
+from security import safe_requests
 
 SITE = "https://download.racket-lang.org"
 MANIFEST_FILENAME = "manifest.json"
@@ -46,7 +47,7 @@ down_page_path = homepage.find(
     "a",
     string="More Installers and Checksums"
 )["href"]
-down_page = BeautifulSoup(requests.get(SITE + "/" + down_page_path).text, "html.parser")
+down_page = BeautifulSoup(safe_requests.get(SITE + "/" + down_page_path).text, "html.parser")
 down_table = down_page.find(class_="download-table")
 
 full = find_info(down_table, "Racket", "Unix")

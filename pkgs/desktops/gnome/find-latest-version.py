@@ -1,7 +1,6 @@
 import argparse
 import math
 import json
-import requests
 import sys
 from enum import Enum
 from libversion import Version
@@ -16,6 +15,7 @@ from typing import (
     Type,
     cast,
 )
+from security import safe_requests
 
 
 EnumValue = TypeVar("EnumValue", bound=Enum)
@@ -226,7 +226,7 @@ def make_version_policy(
 
 def find_versions(package_name: str, version_policy: VersionPolicy) -> List[Version]:
     # The structure of cache.json: https://gitlab.gnome.org/Infrastructure/sysadmin-bin/blob/master/ftpadmin#L762
-    cache = json.loads(requests.get(f"https://download.gnome.org/sources/{package_name}/cache.json").text)
+    cache = json.loads(safe_requests.get(f"https://download.gnome.org/sources/{package_name}/cache.json").text)
     if type(cache) != list or cache[0] != 4:
         raise Exception("Unknown format of cache.json file.")
 

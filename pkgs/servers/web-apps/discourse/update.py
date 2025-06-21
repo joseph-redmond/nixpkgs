@@ -18,6 +18,7 @@ from functools import total_ordering
 from packaging.version import Version
 from pathlib import Path
 from typing import Union, Iterable
+from security import safe_requests
 
 
 logger = logging.getLogger(__name__)
@@ -68,7 +69,7 @@ class DiscourseRepo:
 
     @property
     def versions(self) -> Iterable[str]:
-        r = requests.get(f'https://api.github.com/repos/{self.owner}/{self.repo}/git/refs/tags').json()
+        r = safe_requests.get(f'https://api.github.com/repos/{self.owner}/{self.repo}/git/refs/tags').json()
         tags = [x['ref'].replace('refs/tags/', '') for x in r]
 
         # filter out versions not matching version_regex
@@ -80,7 +81,7 @@ class DiscourseRepo:
     @property
     def latest_commit_sha(self) -> str:
         if self._latest_commit_sha is None:
-            r = requests.get(f'https://api.github.com/repos/{self.owner}/{self.repo}/commits?per_page=1')
+            r = safe_requests.get(f'https://api.github.com/repos/{self.owner}/{self.repo}/commits?per_page=1')
             r.raise_for_status()
             self._latest_commit_sha = r.json()[0]['sha']
 
@@ -100,7 +101,7 @@ class DiscourseRepo:
         :param str rev: the rev to fetch at :return:
 
         """
-        r = requests.get(f'https://raw.githubusercontent.com/{self.owner}/{self.repo}/{rev}/{filepath}')
+        r = safe_requests.get(f'https://raw.githubusercontent.com/{self.owner}/{self.repo}/{rev}/{filepath}')
         r.raise_for_status()
         return r.text
 

@@ -10,6 +10,7 @@ from urllib.error import HTTPError
 import urllib.request
 import xmltodict
 from packaging import version
+from security import safe_requests
 
 updates_url = "https://www.jetbrains.com/updates/updates.xml"
 current_path = pathlib.Path(__file__).parent
@@ -51,7 +52,7 @@ def latest_build(channel):
 
 def download_sha256(url):
     url = f"{url}.sha256"
-    download_response = requests.get(url)
+    download_response = safe_requests.get(url)
     download_response.raise_for_status()
     return download_response.content.decode('UTF-8').split(' ')[0]
 

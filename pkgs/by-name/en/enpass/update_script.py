@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from packaging import version
-import requests
+from security import safe_requests
 
 logging.basicConfig(stream=sys.stdout, level=logging.DEBUG)
 
@@ -23,7 +23,7 @@ with open(DATA_JSON, "r") as versions_file:
 
 def find_latest_version(arch):
     CHECK_URL = f'https://apt.enpass.io/dists/stable/main/binary-{arch}/Packages.gz'
-    packages = gzip.decompress(requests.get(CHECK_URL).content).decode()
+    packages = gzip.decompress(safe_requests.get(CHECK_URL).content).decode()
 
     # Loop every package to find the newest one!
     version_selector = re.compile("Version: (?P<version>.+)")

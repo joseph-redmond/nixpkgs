@@ -219,7 +219,7 @@ async def resolve_providers(manifests) -> Set:
 
 
 def render(outpath: str, version: str, providers: Set):
-    env = Environment()
+    env = Environment(autoescape=True)
     template = env.from_string(TEMPLATE)
     template.stream(version=version, providers=providers).dump(outpath)
 

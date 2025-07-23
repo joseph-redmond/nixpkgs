@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.8.2",
     "pygithub>=2.4.0",
+    "defusedxml==0.7.1",
 ]
 
 [project.scripts]

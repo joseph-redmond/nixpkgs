@@ -33,7 +33,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 prev_version = os.environ["UPDATE_NIX_OLD_VERSION"]
 
-homepage = BeautifulSoup(requests.get(SITE).text, "html.parser")
+homepage = BeautifulSoup(requests.get(SITE, timeout=60).text, "html.parser")
 
 version = homepage.find(
     "h3",
@@ -46,7 +46,7 @@ down_page_path = homepage.find(
     "a",
     string="More Installers and Checksums"
 )["href"]
-down_page = BeautifulSoup(requests.get(SITE + "/" + down_page_path).text, "html.parser")
+down_page = BeautifulSoup(requests.get(SITE + "/" + down_page_path, timeout=60).text, "html.parser")
 down_table = down_page.find(class_="download-table")
 
 full = find_info(down_table, "Racket", "Unix")

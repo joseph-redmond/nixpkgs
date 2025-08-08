@@ -14,7 +14,7 @@ import subprocess
 from requests import get
 
 # Fetch the latest stable release metadata from GitHub
-releaseMetadata = get("https://api.github.com/repos/facebook/sapling/releases/latest").json()
+releaseMetadata = get("https://api.github.com/repos/facebook/sapling/releases/latest", timeout=60).json()
 latestTag = releaseMetadata["tag_name"]
 latestTarballURL = releaseMetadata["tarball_url"]
 

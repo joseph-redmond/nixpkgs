@@ -9,7 +9,7 @@ from pathlib import Path
 
 URL = "https://downloads.asterisk.org/pub/telephony/asterisk/"
 
-page = requests.get(URL)
+page = requests.get(URL, timeout=60)
 changelog = re.compile("^ChangeLog-\d+\.\d+\.\d+\.md$")
 changelogs = [a.get_text() for a in BeautifulSoup(page.text, 'html.parser').find_all('a') if changelog.match(a.get_text())]
 major_versions = {}
@@ -20,7 +20,7 @@ for changelog in changelogs:
 out = {}
 for mv in major_versions.keys():
     v = max(major_versions[mv])
-    sha = requests.get(f"{URL}/asterisk-{v}.sha256").text.split()[0]
+    sha = requests.get(f"{URL}/asterisk-{v}.sha256", timeout=60).text.split()[0]
     out["asterisk_" + str(mv)] = {
         "version": str(v),
         "sha256": sha

@@ -28,7 +28,7 @@ REPOS = [
 OWNER = "fcitx"
 
 def get_latest_tag(repo, owner=OWNER):
-    r = requests.get('https://api.github.com/repos/{}/{}/tags'.format(owner,repo))
+    r = requests.get('https://api.github.com/repos/{}/{}/tags'.format(owner,repo), timeout=60)
     return r.json()[0].get("name")
 
 def main():

@@ -116,7 +116,7 @@ def update_plugin_by_name(name):
     start_idx = p.find("mkDprintPlugin {") + len("mkDprintPlugin {")
     p = nix_to_json("{" + p[start_idx:].strip())
 
-    data = requests.get(p["updateUrl"]).json()
+    data = requests.get(p["updateUrl"], timeout=60).json()
     p["url"] = data["url"]
     p["version"] = data["version"]
     p["hash"] = nix_prefetch_url(data["url"], f"{name}-{data["version"]}.wasm")
@@ -127,7 +127,7 @@ def update_plugin_by_name(name):
 def update_plugins():
     """Update all the plugins"""
 
-    data = requests.get("https://plugins.dprint.dev/info.json").json()["latest"]
+    data = requests.get("https://plugins.dprint.dev/info.json", timeout=60).json()["latest"]
 
     for e in data:
         update_url = get_update_url(e["url"])

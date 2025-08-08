@@ -42,7 +42,7 @@ class Version(DataClassJsonMixin):
 
     def get_manifest(self) -> Any:
         """Return the version's manifest."""
-        response = requests.get(self.url)
+        response = requests.get(self.url, timeout=60)
         response.raise_for_status()
         return response.json()
 
@@ -78,8 +78,8 @@ class Version(DataClassJsonMixin):
 def get_versions() -> List[Version]:
     """Return a list of Version objects for all available versions."""
     response = requests.get(
-        "https://launchermeta.mojang.com/mc/game/version_manifest.json"
-    )
+        "https://launchermeta.mojang.com/mc/game/version_manifest.json", 
+    timeout=60)
     response.raise_for_status()
     data = response.json()
     return [Version.from_dict(version) for version in data["versions"]]

@@ -19,7 +19,7 @@ html_tags = re.compile(r'<[^>]+>')
 target_version = sys.argv[1] if len(sys.argv) == 2 else None
 
 for entry in feed.entries:
-    url = requests.get(entry.link).url.split('?')[0]
+    url = requests.get(entry.link, timeout=60).url.split('?')[0]
     if entry.title.lower() != 'Stable Channel Update for Desktop'.lower():
         if target_version and entry.title == '':
             # Workaround for a special case (Chrome Releases bug?):

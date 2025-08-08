@@ -20,7 +20,7 @@ ARCH_MAP = {
 
 def find_latest_jlink_version() -> str:
     try:
-        response = requests.get('https://www.segger.com/downloads/jlink/')
+        response = requests.get('https://www.segger.com/downloads/jlink/', timeout=60)
         response.raise_for_status()
     except requests.RequestException as e:
         raise RuntimeError(f"Error fetching J-Link version: {e}")
@@ -39,7 +39,7 @@ def find_latest_jlink_version() -> str:
 
 def nar_hash(url: str) -> str:
     try:
-        response = requests.post(url, data={'accept_license_agreement': 'accepted'})
+        response = requests.post(url, data={'accept_license_agreement': 'accepted'}, timeout=60)
         response.raise_for_status()
     except requests.RequestException as e:
         raise RuntimeError(f"Error downloading file from {url}: {e}")

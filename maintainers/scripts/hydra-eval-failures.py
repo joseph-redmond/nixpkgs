@@ -22,7 +22,7 @@ maintainers = json.loads(maintainers_json)
 MAINTAINERS = map_dict(lambda v: v.get('github', None), maintainers)
 
 def get_response_text(url):
-    return pq(requests.get(url).text)  # IO
+    return pq(requests.get(url, timeout=60).text)  # IO
 
 EVAL_FILE = {
     'nixos': 'nixos/release.nix',

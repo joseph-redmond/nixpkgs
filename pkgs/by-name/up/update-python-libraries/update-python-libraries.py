@@ -139,7 +139,7 @@ def _replace_value(attribute, value, text, oldvalue=None):
 
 
 def _fetch_page(url):
-    r = requests.get(url)
+    r = requests.get(url, timeout=60)
     if r.status_code == requests.codes.ok:
         return r.json()
     else:
@@ -151,7 +151,7 @@ def _fetch_github(url):
     token = os.environ.get("GITHUB_API_TOKEN")
     if token:
         headers["Authorization"] = f"token {token}"
-    r = requests.get(url, headers=headers)
+    r = requests.get(url, headers=headers, timeout=60)
 
     if r.status_code == requests.codes.ok:
         return r.json()
